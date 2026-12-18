@@ -134,7 +134,7 @@ def guardar_pedido_y_actualizar_t2(datos, id_actualizar=None):
             sheet_pedido.append_row(fila_a_inyectar)
 
         # --- 4. ACTUALIZACIÓN CELDA T2 ---
-        for nombre_hoja in ("Pedido", "pedido_actual_stellantis", "pedido_stellantis"):
+        for nombre_hoja in ("Pedido", "ped_actual_v2", "pedido_actual_stellantis", "pedido_stellantis"):
             try:
                 hoja_fmt = doc_pedido.worksheet(nombre_hoja)
                 try:
@@ -155,7 +155,7 @@ def guardar_pedido_y_actualizar_t2(datos, id_actualizar=None):
 def inyectar_t2_existente(id_seguimiento):
     client = get_client()
     doc_pedido = client.open("FORMATO DE PEDIDO_26")
-    for nombre_hoja in ("Pedido", "pedido_actual_stellantis", "pedido_stellantis"):
+    for nombre_hoja in ("Pedido", "ped_actual_v2", "pedido_actual_stellantis", "pedido_stellantis"):
         try:
             hoja = doc_pedido.worksheet(nombre_hoja)
             try:
@@ -279,11 +279,13 @@ def obtener_url_impresion(pestana):
     spreadsheet_id = "1XxB_Sd7yM_B8Wg4PpbraDtR1VBYmcZmKZjHhWM_2qxA"
 
     # GIDs ACTUALIZADOS:
-    # Pedido Stellantis (pedido_actual_stellantis): 852990280
+    # Pedido Stellantis v2 (ped_actual_v2): 1167517502
+    # Pedido Stellantis anterior (pedido_actual_stellantis): 852990280
     # Pedido Nissan: 211566386
     gids = {
         "Pedido": "211566386",
-        "pedido_stellantis": "852990280",
+        "pedido_stellantis": "1167517502",
+        "ped_actual_v2": "1167517502",
         "pedido_actual_stellantis": "852990280",
         "pedido_stellantis_pm": "92238292",
         "pedido_pm_nissan": "1414537373"
@@ -291,7 +293,27 @@ def obtener_url_impresion(pestana):
 
     gid = gids.get(pestana, "211566386")
 
-    if pestana in ("pedido_stellantis", "pedido_actual_stellantis"):
+    if pestana in ("pedido_stellantis", "ped_actual_v2"):
+        # Ajuste automático a 1 sola página Carta centrada (scale=4) respetando tipografía de ped_actual_v2
+        return (
+            f"https://docs.google.com/spreadsheets/d/{spreadsheet_id}/export?"
+            f"format=pdf&gid={gid}"
+            "&size=letter"
+            "&portrait=true"
+            "&scale=4"
+            "&horizontal_alignment=CENTER"
+            "&gridlines=false"
+            "&printtitle=false"
+            "&sheetnames=false"
+            "&fzr=false"
+            "&top_margin=0.10"
+            "&bottom_margin=0.10"
+            "&left_margin=0.15"
+            "&right_margin=0.15"
+            "&range=A1%3AK74"
+        )
+
+    if pestana == "pedido_actual_stellantis":
         # Configuración optimizada a ancho completo de hoja Carta (fitw=true) en 1 sola página
         return (
             f"https://docs.google.com/spreadsheets/d/{spreadsheet_id}/export?"

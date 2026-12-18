@@ -832,6 +832,8 @@ with tab2:
                         if id_gen:
                             actualizar_ultimo_registro_hoja("Pedido", id_gen)
                             actualizar_ultimo_registro_hoja(
+                                "ped_actual_v2", id_gen)
+                            actualizar_ultimo_registro_hoja(
                                 "pedido_actual_stellantis", id_gen)
                             actualizar_ultimo_registro_hoja(
                                 "pedido_stellantis", id_gen)
@@ -920,7 +922,7 @@ with tab2:
                 "pedido_pm_nissan"), use_container_width=True, type="primary")
         with cp2:
             st.link_button("📄 Imprimir Pedido Stellantis", obtener_url_impresion(
-                "pedido_stellantis"), use_container_width=True)
+                "ped_actual_v2"), use_container_width=True)
             st.link_button("🚗 Imprimir Pedido EMPRESA Stellantis (PM)", obtener_url_impresion(
                 "pedido_stellantis_pm"), use_container_width=True, type="primary")
 
